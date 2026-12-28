@@ -1,0 +1,17 @@
+name: Build and Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Schkem release version"
+        required: true
+        type: string
+
+jobs:
+  setup:
+    name: Workflow Setup
+    runs-on: ubuntu-latest
+    steps:
+      - name: does it work
+        run: echo "It does work ${{ inputs.release_tag }}"
