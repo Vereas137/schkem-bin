@@ -20,10 +20,27 @@ jobs:
           ref: ${{inputs.release_tag}}
           path: schkem
           token: ${{ secrets.RELEASE_TOKEN }}
+      - name: Checkout Schkem Animation
+        uses: actions/checkout@v4
+        with:
+          repository: Vereas137/schkem_animation
+          ref: master
+          path: schkem_animation
+          token: ${{ secrets.RELEASE_TOKEN }}
+      - name: Checkout Schkem Animation Networking
+        uses: actions/checkout@v4
+        with:
+          repository: Vereas137/schkem_animation_net
+          ref: master
+          path: schkem_animation_net
+          token: ${{ secrets.RELEASE_TOKEN }}
       - name: Linux Deps
         working-directory: schkem
         run: bash scripts/linux-deps.sh
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
+      - name: Build Schkem
+        working-directory: schkem
+        run: cargo build --release
       - name: does it work
         run: echo "It does work ${{ inputs.release_tag }}"
