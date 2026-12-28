@@ -13,5 +13,12 @@ jobs:
     name: Workflow Setup
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout Schkem
+        uses: actions/checkout@v4
+        with:
+          repository: Vereas137/schkem
+          ref: ${{inputs.release_tag}}
+          path: schkem
+          token: ${{ secrets.RELEASE_TOKEN }}
       - name: does it work
         run: echo "It does work ${{ inputs.release_tag }}"
