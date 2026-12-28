@@ -20,5 +20,10 @@ jobs:
           ref: ${{inputs.release_tag}}
           path: schkem
           token: ${{ secrets.RELEASE_TOKEN }}
+      - name: Linux Deps
+        working-directory: schkem
+        run: bash scripts/linux-deps.sh
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
       - name: does it work
         run: echo "It does work ${{ inputs.release_tag }}"
