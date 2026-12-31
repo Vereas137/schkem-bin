@@ -62,3 +62,27 @@ jobs:
           retention-days: 1
       - name: does it work
         run: echo "It does work ${{ inputs.release_tag }}"
+  publish:
+    name: Publish on Github
+    needs: setup
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the prev. Built Artifact
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checkout Schkem
+        uses: actions/checkout@v4
+        with:
+          repository: Vereas137/schkem
+          ref: ${{ inputs.release_tag }}
+          path: schkem
+          token: ${{ secrets.RELEASE_TOKEN }}
+      - name: And Released
+        working-directory: schkem
+        env: 
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ inputs.release_tag }}
+        run: bash scripts/publish-release.sh
+             
