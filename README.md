@@ -6,9 +6,11 @@ A multiplayer virtual world built in Rust and Bevy
 Welcome to the official repository for Schkem's binary distribution.
 
 ![Logo](https://gist.githubusercontent.com/Vereas137/b8b7853f30ecba34eac9bad4b8eec0cf/raw/9c7fe01f6954796aa1272506ae25170fe73c4dfd/schkem.svg)
+
 ## Feedback
 
 This App is still in very early development so issues are spected, if you find some, please let me know 
+
 ## About it
 
 This app is like a sandbox on its own, some flexible engine i can build anything on, so over time I'll be adding new features.
