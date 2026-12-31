@@ -27,7 +27,7 @@ jobs:
             platform: windows-x64
             name: windows
             shell: pwsh
-            packager: ./scripts/windows.packaging.ps1
+            packager: ./scripts/windows-packaging.ps1
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout Schkem
