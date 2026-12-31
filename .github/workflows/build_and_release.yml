@@ -12,9 +12,23 @@ permissions:
   contents: write
 
 jobs:
-  setup:
-    name: Workflow Setup
-    runs-on: ubuntu-latest
+  build:
+    name: Build ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            platform: linux-x64
+            name: linux
+            shell: bash
+            packager: scripts/linux-packaging.sh
+          - os: windows-latest
+            platform: windows-x64
+            name: windows
+            shell: pwsh
+            packager: ./scripts/windows.packaging.ps1
+    runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout Schkem
         uses: actions/checkout@v4
@@ -38,8 +52,10 @@ jobs:
           path: schkem_animation_net
           token: ${{ secrets.RELEASE_TOKEN }}
       - name: Linux Deps
+        if: matrix.name == 'linux'
         working-directory: schkem
         run: bash scripts/linux-deps.sh
+        
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
       - name: Cache Rust Build
@@ -50,26 +66,30 @@ jobs:
       - name: Build Schkem
         working-directory: schkem
         run: cargo build --release
-      - name: Packaging for Linux
+        
+      - name: Packaging ${{ matrix.name }}
         working-directory: schkem
-        run: bash scripts/linux-packaging.sh
-      - name: Upload Linux Artifact
+        run: ${{ matrix.shell }} ${{ matrix.packager }}
+        
+      - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Schkem-linux-x64
-          path: Schkem-linux-x64.zip
+          name: Schkem-${{ matrix.platform }}
+          path: Schkem-${{ matrix.platform }}.zip
           if-no-files-found: error
           retention-days: 1
-      - name: does it work
-        run: echo "It does work ${{ inputs.release_tag }}"
+          
+      - name: It worked on ${{ matrix.name }}
+        run: echo "It did work :3, built file for ${{ inputs.release_tag }} in ${{ matrix.name }}"
   publish:
     name: Publish on Github
-    needs: setup
+    needs: build
     runs-on: ubuntu-latest
     steps:
-      - name: Download the prev. Built Artifact
+      - name: Download the prev. Built Artifacts
         uses: actions/download-artifact@v4
         with:
+          pattern: Schkem-*
           path: dist
           merge-multiple: true
       - name: Checkout Schkem
