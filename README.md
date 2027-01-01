@@ -1,7 +1,7 @@
 
 # Schkem
 
-A multiplayer virtual world built in Rust and Bevy
+A multiplayer virtual world built in Bevy, mainly Rust.
 
 Welcome to the official repository for Schkem's binary distribution.
 
@@ -20,16 +20,20 @@ The main uses that we will give to this growing ecosystem will likely be games a
 Games such as SCRAP or TableTop games like D&D or board games are the main objective.
 Editor like tools to aid in world building, designing etc.
 
+## Tech
+
+It currently uses Bevy engine 0.20.1, with connection via Lightyear, with options to choose between normal hosting and an adaptation to allow connections through Iroh.
+This comes with Avian for 2d and 3d.
+Also with systems that took inspiration from Unreal Engine, like an adaptation of bevy enhanced input or the state and parameter based animator.
 
 ## Releases
+
 This repository hosts the compiled builds for anyone to download.
 
 Download the latest version in the [Releases](https://github.com/Vereas137/schkem-bin/releases) page
 
 These are published through GitHub Actions.
 Each one contains the platform specific ZIPs with the executable and game assets.
-
-
 
 ## Contributing
 
